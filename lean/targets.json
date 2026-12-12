@@ -24,6 +24,30 @@
           "value": "精确最小值衡量实现指定的独立集计数相等关系和严格大小关系时，最难实现的弱序需要多少顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The first length has one weak order with a one-vertex witness and minimum order one. A positive-length rank map onto block labels covers the one-block and singleton-block cases.",
+        "correspondence": {
+          "conclusion": "For every positive length there is a least uniform bound, with an upper-bound witness for each weak order and a hard order witnessing sharpness.",
+          "correspondence": "Relabel the vertices by a finite ordinal and the sizes by successor indices. The rank comparison equivalence preserves both ties and the strict order between blocks.",
+          "definitions": "Independent set counts enumerate subsets of the specified size with no adjacent pair. A weak order is an ordered partition into nonempty blocks.",
+          "hypotheses": "The graphs are finite and simple, and their independence number equals the specified positive length. Rank maps are surjective onto their ordered block labels.",
+          "reviewer": "site-review-o0Tz4od954RbvzNHX6jfC9EHlX8oqS40XX2Z8cMA11U",
+          "scope": "The statement includes arbitrary weak orders, including ties. An answer supplies an explicit exact function of the length, while Lean certifies that its proposed values meet both sharp bounds.",
+          "source_statement": "Problem Four dot Two on page sixteen asks for the least order sufficient to induce every weak order of a given positive length from a graph independent set sequence."
+        },
+        "dependencies": "The Lean declaration imports Mathlib for finite subsets, cardinality and simple graphs. The manuscript supplies the definitions and background bounds for source correspondence.",
+        "domains": "The size and graph order are natural numbers, and only positive sizes enter the theorem. Finite ordinal vertex labels cover every finite simple graph up to isomorphism.",
+        "evidence": {
+          "audit_sha256": "f5ab6c61881d1b97d193a878c5c0e952033f01a77052d4e9b152ce6f664dbeb9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f4ce5f84a370996b4a51d80fd704c78c7a26a73ad71f6797f045f89ead4bbf7"
+        },
+        "nonvacuity": "The source supplies graph realizations of each weak order. The upper-bound conjunct also makes the order chosen by the sharpness conjunct realizable.",
+        "preparer": "site-publication-f97b900379adc6c846cbce82df71c9332d2aa802",
+        "reviewer": "site-review-o0Tz4od954RbvzNHX6jfC9EHlX8oqS40XX2Z8cMA11U",
+        "source_sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8",
+        "target_digest": "3a910a11a1dfa679d0148ac18913e1e33bf7b921f1e0c6584608d8ef632dc9de"
+      },
       "source": {
         "authors": [
           "Taylor Ball",
@@ -37,7 +61,7 @@
         "revision": "f97b900379adc6c846cbce82df71c9332d2aa802",
         "sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a910a11a1dfa679d0148ac18913e1e33bf7b921f1e0c6584608d8ef632dc9de"
     }
   }
