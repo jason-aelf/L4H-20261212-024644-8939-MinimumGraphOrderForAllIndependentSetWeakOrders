@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The helper counts the empty set at size zero, and gives zero above the vertex count. Only positive sizes are used for weak-order comparisons.",
+      "clause": "independent-set-count",
+      "conclusion": "The cardinality is the number of independent sets of the selected size, with no ordering or multiplicity of their vertices.",
+      "definitions": "A size-restricted powerset enumerates vertices as subsets, and the filter keeps precisely those with no adjacency between members.",
+      "dependencies": "The powerset, filter, and finite graph come from Mathlib. Classical decidability is used locally to form the filter.",
+      "hypotheses": "The finite simple graph has symmetric, irreflexive adjacency. Irreflexivity makes the diagonal pairs in the filter harmless.",
+      "nonvacuity": "The empty set and singleton examples confirm the intended interpretation of the count. In particular, the size-one count is the number of vertices.",
+      "quantifiers": "For a graph with any natural vertex count and a specified subset size, the filter tests all pairs of vertices belonging to each candidate subset.",
+      "scope_and_credit": "This is the independent set sequence convention on page two of the author manuscript, attributed to Ball, Galvin, Hyry and Weingartner in the frozen source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer hypothesis excludes size zero from the problem. A graph with too few vertices cannot satisfy the positive count condition.",
+      "clause": "exact-independence-number",
+      "conclusion": "Positivity supplies a set of the specified size. The universal zero condition excludes every larger set, giving equality of the independence number.",
+      "definitions": "The independence number is the maximum size of a vertex subset with no adjacent pair.",
+      "dependencies": "Both directions use the preceding independent set count and the finite powerset of the graph vertex type.",
+      "hypotheses": "The problem fixes a positive size, and both the universal upper-bound witnesses and the sharpness witnesses use this same realization condition.",
+      "nonvacuity": "The one-vertex graph realizes the only weak order at size one. The positivity test prevents an empty graph from qualifying there.",
+      "quantifiers": "Each realizing graph has a positive count at the chosen size and a zero count at every strictly larger natural size.",
+      "scope_and_credit": "Page two of the manuscript specifies graphs whose largest independent set has size equal to the sequence length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One block permits all counts to tie. Singleton blocks require all the counts to be distinct. Empty block labels are excluded for positive size.",
+      "clause": "ordered-blocks-and-ties",
+      "conclusion": "The equivalence in both orientations gives equal counts for equal ranks and strictly increasing counts for strictly increasing ranks.",
+      "definitions": "The fibres of the rank map are the blocks, ordered by their finite ordinal labels. Adding one to each size index gives the source indexing.",
+      "dependencies": "This clause uses the independence count and the linear orders on natural counts and finite ordinal block labels.",
+      "hypotheses": "Surjectivity makes every block nonempty. Each size has exactly one rank because the rank assignment is a function.",
+      "nonvacuity": "The constant rank map gives a valid one-block weak order at each positive size, and a bijective rank map gives a singleton-block weak order.",
+      "quantifiers": "All ordered pairs of size indices are tested. Each branch on weak orders restricts the rank map to a surjection.",
+      "scope_and_credit": "The ordered partition definition on page three and the exact induced weak order in Problem Four dot Two are the source of this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-size quantifier includes size one. At that size a single vertex is a witness, so the non-strict comparison is necessary.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "For each size, a single vertex bound works for every weak order using a graph that may depend on the chosen order.",
+      "definitions": "The order of a finite graph is its vertex count. Relabelling any graph of order n by the finite ordinal of that size represents it in Lean.",
+      "dependencies": "The clause uses finite simple graphs and realizability. It assumes no numerical estimate from the paper.",
+      "hypotheses": "The rank map is surjective and the graph has exactly the fixed independence number through the shared realization predicate.",
+      "nonvacuity": "The source supplies actual realizing graphs in Theorem One dot Five and its proof, with the size-one case witnessed by a single vertex.",
+      "quantifiers": "The candidate is a function of the positive size. The graph and its order are existentially quantified after the universal choice of a weak order.",
+      "scope_and_credit": "Problem Four dot Two on page sixteen asks for the best such uniform bound. Theorem One dot Five supplies a bound as background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the hard order is necessarily the single block. The partial numerical lower bound in the source applies to its displayed pattern at sizes at least three.",
+      "clause": "sharp-lower-bound-and-attainment",
+      "conclusion": "The hard order rules out every smaller candidate. The upper inequality for a graph realizing it combines with the lower inequality to give equality.",
+      "definitions": "Both inequalities use the same candidate and the same graph realization predicate, so graph order is measured on the same natural-number scale.",
+      "dependencies": "The argument uses the first conjunct and antisymmetry of natural-number order. The requested explicit candidate is a deliverable of the accompanying answer.",
+      "hypotheses": "The hard rank map is surjective. The universal upper-bound clause supplies at least one realizing graph for this particular weak order.",
+      "nonvacuity": "The hard weak order has a witness by the upper-bound clause. Consequently the implication in this clause certifies an attained lower bound.",
+      "quantifiers": "For each positive size there is a hard weak order. The lower inequality then applies to every order and every graph realizing that fixed weak order.",
+      "scope_and_credit": "The exact minimum belongs to Problem Four dot Two. The authors give feasible bounds and leave the value open in the cited manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f4ce5f84a370996b4a51d80fd704c78c7a26a73ad71f6797f045f89ead4bbf7",
+  "repository": "lean4human/L4H-20261212-024644-8939-MinimumGraphOrderForAllIndependentSetWeakOrders",
+  "reviewer_operation": "site-review-o0Tz4od954RbvzNHX6jfC9EHlX8oqS40XX2Z8cMA11U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two identifies finite simple graphs, the independence number and the positive independent set counts. Page three defines the ordered nonempty blocks and their exact comparisons. Problem Four dot Two on page sixteen asks for the least uniform vertex bound, and page four repeats that same question. The target covers each positive length, each weak order and all graphs witnessing the hard order. The two inequalities establish exactness and attainment for a proposed function. The frozen prose additionally requires the answer to exhibit the exact function.",
+  "source_digest": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8",
+  "target_id": "proposition"
+}

@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "and let $i_k(G)$ count the independent vertex sets of size $k$.",
+      "id": "independent-set-count",
+      "lean_fragment": "  let countIndependentSets (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n    classical\n    exact\n      (((Finset.univ : Finset (Fin n)).powersetCard k).filter\n        (fun vertices => ∀ u ∈ vertices, ∀ v ∈ vertices, ¬ G.Adj u v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\alpha(G)=m$",
+      "id": "exact-independence-number",
+      "lean_fragment": "    0 < countIndependentSets n G m ∧\n      (∀ k : ℕ, m < k → countIndependentSets n G k = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weak order is an ordered partition $(B_1,\\ldots,B_b)$ of $[m]$ into nonempty blocks. If $r(k)=s$ for $k\\in B_s$, exact realization means that\n$$\ni_j(G)\\le i_k(G)\\quad\\Longleftrightarrow\\quad r(j)\\le r(k)\n\\qquad\\text{for every }j,k\\in[m].\n$$\nThus counts are equal within each block and strictly increase across successive blocks.",
+      "id": "ordered-blocks-and-ties",
+      "lean_fragment": "      (∀ i j : Fin m,\n        countIndependentSets n G ((i : ℕ) + 1) ≤ countIndependentSets n G ((j : ℕ) + 1) ↔\n          rank i ≤ rank j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m \\ge 1$, determine the smallest integer $M(m)$ such that every weak order on $[m]$ is exactly the weak order induced by the independent set sequence of some finite simple graph $G$ with $\\alpha(G)=m$ and $\\lvert V(G)\\rvert\\le M(m)$. The witnessing graph may depend on the weak order.",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "  ∃ minimumOrder : ℕ → ℕ,\n    ∀ m : ℕ, 0 < m →\n      (∀ (blocks : ℕ) (rank : Fin m → Fin blocks),\n        Function.Surjective rank →\n          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n            n ≤ minimumOrder m ∧ realizes m blocks n rank G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give the exact value as a function of $m$ and prove it is sharp. For each $m$, give a uniform upper bound of that value over all weak orders and show that some weak order on $[m]$ forces at least that many vertices in every realizing graph.",
+      "id": "sharp-lower-bound-and-attainment",
+      "lean_fragment": "      (∃ (blocks : ℕ) (rank : Fin m → Fin blocks),\n        Function.Surjective rank ∧\n          ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n            realizes m blocks n rank G → minimumOrder m ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f97b900379adc6c846cbce82df71c9332d2aa802",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies a uniform upper bound together with a weak order that attains it. The problem asks for the exact value as a function of the length.",
+      "credit": "Taylor Ball, David Galvin, Catherine Hyry and Kyle Weingartner posed Problem Four dot Two. Their paper establishes a uniform upper bound and gives a lower bound from a particular strict ordering.",
+      "motivation": "The exact minimum measures how many vertices the hardest prescribed pattern of ties and strict comparisons needs among all weak orders of a fixed length.",
+      "statement": "For every integer $m \\ge 1$, determine the smallest integer $M(m)$ such that every weak order on $[m]$ is exactly the weak order induced by the independent set sequence of some finite simple graph $G$ with $\\alpha(G)=m$ and $\\lvert V(G)\\rvert\\le M(m)$. The witnessing graph may depend on the weak order.\n\nGive the exact value as a function of $m$ and prove it is sharp. For each $m$, give a uniform upper bound of that value over all weak orders and show that some weak order on $[m]$ forces at least that many vertices in every realizing graph.",
+      "title": "Minimum graph order for realizing every independent set weak order"
+    },
+    "zh": {
+      "contribution": "Lean 命题用对全部弱序成立的顶点数上界以及一个达到该界的弱序刻画最小值。题面进一步要求给出该值随长度变化的精确表达。",
+      "credit": "Taylor Ball、David Galvin、Catherine Hyry 和 Kyle Weingartner 在问题四之二提出这一定值问题。他们证明了统一上界，并利用一个特定的严格顺序给出下界。",
+      "motivation": "在给定长度的所有弱序中，精确最小值衡量最难实现的计数关系需要多少顶点，其中包括指定的并列与严格大小关系。",
+      "statement": "对每个整数 $m \\ge 1$，求最小整数 $M(m)$，使 $[m]$ 上每个弱序都恰好由某个满足 $\\alpha(G)=m$ 且 $\\lvert V(G)\\rvert\\le M(m)$ 的有限简单图 $G$ 的独立集序列诱导。实现图可以随弱序而变。\n\n给出最小值关于 $m$ 的精确表达，并证明该值最优。对每个 $m$，证明这个值对所有弱序都是顶点数上界，并证明 $[m]$ 上有一个弱序，使实现它的每个图都至少需要这么多顶点。",
+      "title": "实现所有独立集弱序所需的最少顶点数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024644-8939-MinimumGraphOrderForAllIndependentSetWeakOrders",
+  "review_scope": {
+    "boundary_cases": "The first length has one weak order with a one-vertex witness and minimum order one. A positive-length rank map onto block labels covers the one-block and singleton-block cases.",
+    "correspondence": {
+      "conclusion": "For every positive length there is a least uniform bound, with an upper-bound witness for each weak order and a hard order witnessing sharpness.",
+      "correspondence": "Relabel the vertices by a finite ordinal and the sizes by successor indices. The rank comparison equivalence preserves both ties and the strict order between blocks.",
+      "definitions": "Independent set counts enumerate subsets of the specified size with no adjacent pair. A weak order is an ordered partition into nonempty blocks.",
+      "hypotheses": "The graphs are finite and simple, and their independence number equals the specified positive length. Rank maps are surjective onto their ordered block labels.",
+      "reviewer": "site-review-o0Tz4od954RbvzNHX6jfC9EHlX8oqS40XX2Z8cMA11U",
+      "scope": "The statement includes arbitrary weak orders, including ties. An answer supplies an explicit exact function of the length, while Lean certifies that its proposed values meet both sharp bounds.",
+      "source_statement": "Problem Four dot Two on page sixteen asks for the least order sufficient to induce every weak order of a given positive length from a graph independent set sequence."
+    },
+    "dependencies": "The Lean declaration imports Mathlib for finite subsets, cardinality and simple graphs. The manuscript supplies the definitions and background bounds for source correspondence.",
+    "domains": "The size and graph order are natural numbers, and only positive sizes enter the theorem. Finite ordinal vertex labels cover every finite simple graph up to isomorphism.",
+    "nonvacuity": "The source supplies graph realizations of each weak order. The upper-bound conjunct also makes the order chosen by the sharpness conjunct realizable.",
+    "preparer": "site-publication-f97b900379adc6c846cbce82df71c9332d2aa802",
+    "reviewer": "site-review-o0Tz4od954RbvzNHX6jfC9EHlX8oqS40XX2Z8cMA11U",
+    "source_sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8",
+    "target_digest": "3a910a11a1dfa679d0148ac18913e1e33bf7b921f1e0c6584608d8ef632dc9de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Ball",
+      "David Galvin",
+      "Catherine Hyry",
+      "Kyle Weingartner"
+    ],
+    "locator": "Author manuscript, page sixteen, Problem Four dot Two.",
+    "path": "README.md",
+    "prior_credit": "Ball, Galvin, Hyry and Weingartner posed the problem, proved a universal upper bound in Theorem One dot Five and gave a lower bound before Problem Four dot Two.",
+    "revision": "f97b900379adc6c846cbce82df71c9332d2aa802",
+    "sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8"
+  },
+  "source_digest": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8",
+  "sources": {
+    "README.md": {
+      "sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let countIndependentSets (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n    classical\n    exact\n      (((Finset.univ : Finset (Fin n)).powersetCard k).filter\n        (fun vertices => ∀ u ∈ vertices, ∀ v ∈ vertices, ¬ G.Adj u v)).card\n  let realizes (m blocks n : ℕ) (rank : Fin m → Fin blocks)\n      (G : SimpleGraph (Fin n)) : Prop :=\n    0 < countIndependentSets n G m ∧\n      (∀ k : ℕ, m < k → countIndependentSets n G k = 0) ∧\n      (∀ i j : Fin m,\n        countIndependentSets n G ((i : ℕ) + 1) ≤ countIndependentSets n G ((j : ℕ) + 1) ↔\n          rank i ≤ rank j)\n  ∃ minimumOrder : ℕ → ℕ,\n    ∀ m : ℕ, 0 < m →\n      (∀ (blocks : ℕ) (rank : Fin m → Fin blocks),\n        Function.Surjective rank →\n          ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n            n ≤ minimumOrder m ∧ realizes m blocks n rank G) ∧\n      (∃ (blocks : ℕ) (rank : Fin m → Fin blocks),\n        Function.Surjective rank ∧\n          ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n            realizes m blocks n rank G → minimumOrder m ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "3a910a11a1dfa679d0148ac18913e1e33bf7b921f1e0c6584608d8ef632dc9de"
+  },
+  "target_id": "proposition"
+}
