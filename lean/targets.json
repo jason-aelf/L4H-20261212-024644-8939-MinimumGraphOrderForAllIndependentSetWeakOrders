@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024644-8939-MinimumGraphOrderForAllIndependentSetWeakOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m \\ge 1$, determine the smallest integer $M(m)$ such that every weak order on $[m]$ is exactly the weak order induced by the independent set sequence of some finite simple graph $G$ with $\\alpha(G)=m$ and $\\lvert V(G)\\rvert\\le M(m)$. The witnessing graph may depend on the weak order.\n\nGive the exact value as a function of $m$ and prove it is sharp. For each $m$, give a uniform upper bound of that value over all weak orders and show that some weak order on $[m]$ forces at least that many vertices in every realizing graph.",
+          "title": "Minimum graph order for realizing every independent set weak order",
+          "value": "The exact minimum measures the worst-case number of vertices needed to realize a prescribed pattern of ties and strict comparisons among independent set counts."
+        },
+        "zh": {
+          "statement": "对每个整数 $m \\ge 1$，求最小整数 $M(m)$，使 $[m]$ 上每个弱序都恰好由某个满足 $\\alpha(G)=m$ 且 $\\lvert V(G)\\rvert\\le M(m)$ 的有限简单图 $G$ 的独立集序列诱导。实现图可以随弱序而变。\n\n给出最小值关于 $m$ 的精确表达，并证明该值最优。对每个 $m$，证明这个值对所有弱序都是顶点数上界，并证明 $[m]$ 上有一个弱序，使实现它的每个图都至少需要这么多顶点。",
+          "title": "实现所有独立集弱序所需的最少顶点数",
+          "value": "精确最小值衡量实现指定的独立集计数相等关系和严格大小关系时，最难实现的弱序需要多少顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taylor Ball",
+          "David Galvin",
+          "Catherine Hyry",
+          "Kyle Weingartner"
+        ],
+        "locator": "Author manuscript, page sixteen, Problem Four dot Two.",
+        "path": "README.md",
+        "prior_credit": "Ball, Galvin, Hyry and Weingartner posed the problem, proved a universal upper bound in Theorem One dot Five and gave a lower bound before Problem Four dot Two.",
+        "revision": "f97b900379adc6c846cbce82df71c9332d2aa802",
+        "sha256": "2dc516ded67e0cb6b4e18606155384be3182a10da756f83262bfeda5774965d8"
+      },
+      "state": "preparing",
+      "target_digest": "3a910a11a1dfa679d0148ac18913e1e33bf7b921f1e0c6584608d8ef632dc9de"
+    }
+  }
 }
